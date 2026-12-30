@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Brief du Matin · Mercredi 30 décembre 2026</title>
+<!--
+  GABARIT « Brief du Matin » : un seul fichier, CSS inline, aucune dépendance, pas de JS.
+  Thème sombre par défaut, clair automatique via prefers-color-scheme.
+  Utilisation : copier ce fichier vers brief-AAAA-MM-JJ.html, remplacer chaque {{EMPLACEMENT}},
+  dupliquer les <article class="card"> (3 à 4 par section). Ne pas modifier le bloc <style>.
+  Typographie : mettre une espace insécable (&nbsp;) avant : ; % ? ! » et après «.
+-->
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b22; --surface-2:#1c222b; --border:#2a313c;
+  --text:#e8ecf1; --muted:#9aa4b2; --accent:#e0b062; --link:#8fbcff;
+  --up:#3fcf8e; --up-bg:rgba(63,207,142,.12); --down:#ff6b6b; --down-bg:rgba(255,107,107,.12);
+  --badge-co:#c9a7ff; --badge-co-bg:rgba(201,167,255,.12);
+  --badge-nc:#ffb347; --badge-nc-bg:rgba(255,179,71,.12);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f4ef; --surface:#ffffff; --surface-2:#faf8f4; --border:#e3ded4;
+    --text:#1b1f24; --muted:#5d6672; --accent:#9a6a12; --link:#1f5fbf;
+    --up:#0f8a55; --up-bg:rgba(15,138,85,.10); --down:#c62f2f; --down-bg:rgba(198,47,47,.09);
+    --badge-co:#6b3fc0; --badge-co-bg:rgba(107,63,192,.09);
+    --badge-nc:#a35a00; --badge-nc-bg:rgba(163,90,0,.10);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 22px 28px}
+header.masthead{padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--border)}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:2.3rem;line-height:1.15;margin:0;font-weight:750;letter-spacing:-.02em}
+.date{margin:8px 0 0;color:var(--muted);font-size:1rem}
+.date .sep{opacity:.5;margin:0 .45em}
+.essentiel{background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--border);
+  border-left:4px solid var(--accent);border-radius:14px;padding:18px 22px 16px;margin:0 0 34px}
+.essentiel h2{margin:0 0 8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.essentiel ul{margin:0;padding-left:1.15em}
+.essentiel li{margin:6px 0;font-weight:500}
+.essentiel li::marker{color:var(--accent)}
+section.theme{margin:0 0 38px}
+section.theme > h2{font-size:1.4rem;margin:0 0 14px;display:flex;align-items:center;gap:.5em;letter-spacing:-.01em}
+section.theme > h2 .emoji{font-size:1.25em;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.tile .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.tile .value{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.tile .chg{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:650;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.chg.up{color:var(--up);background:var(--up-bg)}
+.chg.down{color:var(--down);background:var(--down-bg)}
+.tiles-note{font-size:.78rem;color:var(--muted);margin:-8px 0 16px}
+.tiles-note a{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:1.05rem;line-height:1.35;font-weight:700}
+.card p{margin:0;color:var(--text)}
+.card .meta{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.82rem}
+.source{color:var(--muted)}
+.source a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent}
+.source a:hover{border-bottom-color:var(--link)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.company{color:var(--badge-co);background:var(--badge-co-bg)}
+.badge.unconfirmed{color:var(--badge-nc);background:var(--badge-nc-bg)}
+footer{margin-top:10px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;line-height:1.5}
+footer p{margin:4px 0}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:26px 16px 22px}
+  h1{font-size:1.85rem}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .card{padding:14px 15px}
+  .essentiel{padding:16px 16px 14px}
+}
+.tiles.six{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.tiles.six{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+<header class="masthead">
+  <p class="kicker">Crypto · IA · Macro · Géopolitique</p>
+  <h1>Brief du Matin</h1>
+  <p class="date">Mercredi 30 décembre 2026<span class="sep">·</span>Les dernières 24 heures</p>
+</header>
+
+<aside class="essentiel" aria-label="L'essentiel">
+  <h2>L'essentiel</h2>
+  <ul>
+    <li>Google confirme qu'un pirate a copié du code de deux modèles Gemini, Gemini 4 Hydrogen et Gemini 4 Carbon, dans un environnement de test les 24 et 25 décembre. Alphabet a reculé de 1,6&nbsp;% mardi, et les places asiatiques ouvraient en baisse mercredi.</li>
+    <li>Donald Trump dit que Marco Rubio a transmis les «&nbsp;conditions&nbsp;» américaines à Cuba, au lendemain des frappes du 28 décembre, et affirme vouloir «&nbsp;une Cuba libre&nbsp;».</li>
+    <li>Le bitcoin est passé sous 48&nbsp;000&nbsp;$ dans la nuit, puis évoluait vers 48&nbsp;550&nbsp;$ mercredi vers 6h45 (heure de Paris), alors que le taux américain à 10 ans est monté à 5,07&nbsp;%.</li>
+  </ul>
+</aside>
+
+<section class="theme" id="crypto">
+  <h2><span class="emoji">₿</span> Crypto</h2>
+  <div class="tiles">
+    <div class="tile"><div class="label">BTC</div><div class="value">≈ 48 550&nbsp;$</div><span class="chg down">−1,3&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">ETH</div><div class="value">≈ 1 570&nbsp;$</div><span class="chg down">−0,8&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">SOL</div><div class="value">≈ 60,1&nbsp;$</div><span class="chg down">−0,3&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">XRP</div><div class="value">≈ 0,757&nbsp;$</div><span class="chg down">−1,6&nbsp;% (24 h)</span></div>
+  </div>
+  <p class="tiles-note">Cours de mercredi vers 06h45 (heure de Paris). Source&nbsp;: <a href="https://www.coingecko.com/">CoinGecko&nbsp;↗</a>, recoupés avec Coinbase. Indice Fear &amp; Greed&nbsp;: 10, peur extrême (<a href="https://api.alternative.me/fng/">Alternative.me&nbsp;↗</a>).</p>
+
+  <article class="card">
+    <h3>Le BTC repasse sous 48 000 $</h3>
+    <p>CoinDesk notait mercredi, vers 5h50 heure de Paris, un bitcoin en baisse de 2&nbsp;% juste sous 48&nbsp;000&nbsp;$, dans le sillage de l'or, alors que la crainte d'un conflit prolongé avec Cuba poussait les taux américains au-dessus de 5&nbsp;%. Vers 6h45, le cours était revenu vers 48&nbsp;550&nbsp;$. L'indice de peur et d'avidité est à 10, en peur extrême.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7">CoinDesk&nbsp;↗</a>, <a href="https://www.coingecko.com/">CoinGecko&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Un juge bloque les contrats perpétuels sur action</h3>
+    <p>La juge fédérale Lorna Schofield, à Manhattan, a suspendu mardi les autorisations de la CFTC du 3 novembre qui permettaient à Kalshi, Coinbase Derivatives et Bitnomial de proposer des contrats perpétuels sur une action unique. Elle estime que ces produits ressemblent davantage à des swaps relevant de la SEC. Le président de la CFTC, Michael Selig, dit vouloir faire appel. Le HYPE de Hyperliquid perdait plus de 5&nbsp;% selon CoinDesk.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial">CoinDesk&nbsp;↗</a>, <a href="https://www.reuters.com/legal/government/us-judge-blocks-kalshi-coinnbase-stock-perpetuals-2026-12-29/">Reuters&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Brasil Bitcoin coupe l'accès après un piratage</h3>
+    <p>La plateforme brésilienne a suspendu l'accès aux comptes mardi matin après un incident de sécurité sur ses portefeuilles, sans indiquer le montant sorti ni si des clients ont perdu des fonds. Les estimations on-chain divergent&nbsp;: Bitquery compte 6,6&nbsp;M$, d'autres suivis donnent un autre total. Le montant volé reste donc à confirmer.</p>
+    <div class="meta"><span class="badge unconfirmed">Non confirmé</span><span class="source">Sources&nbsp;: <a href="https://www.zigg.com.br/noticia/brasil-bitcoin-acesso-suspenso-incidente/">Zigg&nbsp;↗</a>, <a href="https://bitquery.io/investigations/brasil-bitcoin-hack">Bitquery&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Metaplanet ouvre une liste d'attente pour une carte bitcoin</h3>
+    <p>Metaplanet a ouvert mardi les préinscriptions d'une carte Visa, émise par Nudge, qui doit verser des récompenses en bitcoin aux résidents japonais de 18 ans et plus. En mars, la société promettait 1,6&nbsp;% de cashback en bitcoin aux actionnaires&nbsp;; les annonces de mardi ne fixent ni le taux, ni le coût, ni la date d'ouverture.</p>
+    <div class="meta"><span class="badge company">Chiffres de l'entreprise</span><span class="source">Source&nbsp;: <a href="https://unchainedcrypto.com/metaplanet-starts-a-waitlist-for-its-bitcoin-back-credit-card/">Unchained&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="ia">
+  <h2><span class="emoji">🤖</span> IA et robotique</h2>
+
+  <article class="card">
+    <h3>Google&nbsp;: du code de deux Gemini copié</h3>
+    <p>Google indique qu'un attaquant a pénétré, les 24 et 25 décembre, un environnement cloud de test isolé, via une vulnérabilité liée à un identifiant d'employé, et a copié du code de Gemini 4 Hydrogen et Gemini 4 Carbon. La société dit n'avoir vu ni altération des modèles, ni accès aux données clients ou d'entraînement, ni accès à ses modèles non publiés. Elle ne dit pas si les poids des modèles ont été pris. Alphabet a reculé de 1,6&nbsp;% mardi, selon Reuters.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google&nbsp;↗</a>, <a href="https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model">Decrypt&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>1X livre ses premiers robots NEO</h3>
+    <p>Le PDG de 1X, Bernt Børnich, a annoncé mardi que les premiers humanoïdes NEO étaient partis chez des détenteurs de précommande, d'abord des proches de l'équipe dans la baie de San Francisco. 1X présente une livraison limitée et dit que les développeurs suivront en 2027&nbsp;; le calendrier pour les autres précommandes n'est pas donné. Le nombre d'unités livrées n'est pas publié.</p>
+    <div class="meta"><span class="badge company">Chiffres de l'entreprise</span><span class="source">Sources&nbsp;: <a href="https://www.1x.tech/discover/1x-delivery-update">1X&nbsp;↗</a>, <a href="https://www.forbes.com/sites/johnkoetsier/2026/12/29/1x-ships-first-neo-humanoid-robots-2-days-ahead-of-deadline/">Forbes&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Shanghai vise 20 000 robots d'ici 2028</h3>
+    <p>La municipalité de Shanghai a publié mardi un plan qui vise, d'ici 2028, la mise en situation réelle de 20&nbsp;000 robots incarnés et une industrie de l'IA de plus de 850 milliards de yuans. Le texte prévoit aussi des «&nbsp;usines à tokens&nbsp;» pour les agents. Ce sont des objectifs publics, pas des déploiements déjà réalisés.</p>
+    <div class="meta"><span class="source">Source&nbsp;: <a href="https://www.globaltimes.cn/page/202612/1377160.shtml">Global Times&nbsp;↗</a>, d'après la municipalité de Shanghai</span></div>
+  </article>
+</section>
+
+<section class="theme" id="macro">
+  <h2><span class="emoji">📈</span> Macro</h2>
+  <div class="tiles six">
+    <div class="tile"><div class="label">Dow Jones</div><div class="value">50 455,94</div><span class="chg down">−0,1&nbsp;%</span></div>
+    <div class="tile"><div class="label">S&amp;P 500</div><div class="value">7 393,40</div><span class="chg down">−0,3&nbsp;%</span></div>
+    <div class="tile"><div class="label">Nasdaq</div><div class="value">24 936,33</div><span class="chg down">−0,6&nbsp;%</span></div>
+    <div class="tile"><div class="label">Brent</div><div class="value">89,37&nbsp;$</div><span class="chg down">−0,87&nbsp;%</span></div>
+    <div class="tile"><div class="label">WTI</div><div class="value">78,93&nbsp;$</div><span class="chg down">−1,2&nbsp;%</span></div>
+    <div class="tile"><div class="label">10 ans US</div><div class="value">5,07&nbsp;%</div><span class="chg up">+3 pb</span></div>
+  </div>
+  <p class="tiles-note">Clôtures de mardi 29 décembre. Indices&nbsp;: <a href="https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-tuesday-12-29-2026/">Associated Press&nbsp;↗</a>. Pétrole&nbsp;: règlements, <a href="https://www.nationthailand.com/news/world/40075221">The Nation&nbsp;↗</a>, recoupés avec Dow Jones via Morningstar. Taux&nbsp;: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026">Trésor américain&nbsp;↗</a> (5,04&nbsp;% la veille).</p>
+
+  <article class="card">
+    <h3>Wall Street recule, la tech pèse</h3>
+    <p>Mardi, le S&amp;P 500 a perdu 0,3&nbsp;% à 7&nbsp;393,40, le Dow 0,1&nbsp;% à 50&nbsp;455,94 et le Nasdaq 0,6&nbsp;% à 24&nbsp;936,33. L'AP attribue la baisse à un nouveau repli des grandes valeurs technologiques, qui a compensé des hausses ailleurs. Mercredi matin, l'indice MSCI Asie-Pacifique hors Japon cédait 0,55&nbsp;% en début de séance, le Nikkei 0,23&nbsp;% et le Kospi 1,3&nbsp;% (Reuters).</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-a258be904578b15928e8122c9aebd531">AP&nbsp;↗</a>, <a href="https://www.moneycontrol.com/news/markets/global-markets/asia-shares-stumble-dollar-steady-ahead-of-fed-minutes-14113393.html">Reuters via Moneycontrol&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Adjudication à 7 ans la plus faible depuis 2021</h3>
+    <p>Le Trésor a placé 44 milliards de dollars de notes à 7 ans mardi à 4,985&nbsp;%, avec un ratio de couverture de 2,296, le plus bas pour cette maturité depuis décembre 2021. La part des acheteurs indirects est tombée à 50,53&nbsp;%, la plus faible depuis février 2021. Le taux à 10 ans a fini à 5,07&nbsp;%, contre 5,04&nbsp;% lundi, selon le Trésor. Les minutes de la réunion de décembre de la Fed sont attendues mercredi.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.tokenpost.com/news/investing/83718">TokenPost&nbsp;↗</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026">Trésor américain&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Le pétrole baisse malgré des attaques de tankers</h3>
+    <p>Le Brent a cédé 0,87&nbsp;% à 89,37&nbsp;$ et le WTI 1,2&nbsp;% à 78,93&nbsp;$ mardi, deuxième séance de baisse, malgré des incidents visant des tankers près d'Oman lundi et au sud d'Al Faw, en Irak, mardi. Mercredi matin, Reuters cotait le Brent à 88,57&nbsp;$, en baisse de 0,9&nbsp;% en séance asiatique. Le dollar restait proche d'un plus haut de 22 mois.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.nationthailand.com/news/world/40075221">The Nation&nbsp;↗</a>, <a href="https://www.morningstar.com/news/dow-jones/202612293691/front-month-ice-brent-crude-fell-087-to-settle-at-8937-data-talk">Dow Jones via Morningstar&nbsp;↗</a>, <a href="https://www.moneycontrol.com/news/markets/global-markets/asia-shares-stumble-dollar-steady-ahead-of-fed-minutes-14113393.html">Reuters via Moneycontrol&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="geopolitique">
+  <h2><span class="emoji">🌍</span> Géopolitique</h2>
+
+  <article class="card">
+    <h3>Trump&nbsp;: Rubio a transmis les conditions à Cuba</h3>
+    <p>Mardi, lors d'une réunion «&nbsp;Shield of the Americas&nbsp;» à Mar-a-Lago, Donald Trump a dit que le secrétaire d'État Marco Rubio parlait aux responsables cubains chaque jour et leur avait transmis les conditions américaines. «&nbsp;Nous voulons voir, idéalement, une Cuba libre&nbsp;», a-t-il dit, en réservant «&nbsp;toutes les options&nbsp;». Les frappes américaines du 28 décembre sur des sites militaires et un chantier naval du port de La Havane restent contestées, notamment au Conseil de sécurité de l'ONU.</p>
+    <div class="meta"><span class="source">Source&nbsp;: <a href="https://abcnews.com/International/live-updates/cuba-strike-live-updates-trump-us-targeted-cuban/?id=139205514">ABC News&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Missiles russes sur Kiev avant la trêve</h3>
+    <p>Des missiles russes ont frappé Kiev mercredi peu après minuit, heure locale, quelques heures avant une pause de 48 heures négociée par les États-Unis, prévue mercredi à 21h01 GMT (22h01 heure de Paris). Le maire Vitali Klitschko a fait état d'impacts sur deux sites de la rive est du Dniepr. Aucun progrès n'est signalé vers un cessez-le-feu durable.</p>
+    <div class="meta"><span class="source">Source&nbsp;: <a href="https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire">France 24, d'après l'AFP&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>1 400 prisonniers attendus les 30 et 31 décembre</h3>
+    <p>Donald Trump a confirmé mardi que la dernière étape d'un échange négocié à Abou Dhabi porterait sur 1&nbsp;400 prisonniers de guerre, 700 de chaque côté, les 30 et 31 décembre en Biélorussie. Il présente cet échange comme la conclusion du plus grand échange de prisonniers de cette guerre. L'échange n'avait pas encore eu lieu au moment de cette édition.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.pravda.com.ua/eng/news/2026/12/29/8069948/">Ukrainska Pravda&nbsp;↗</a>, <a href="https://newsukraine.rbc.ua/news/ukraine-russia-to-swap-1-400-pows-ceasefire-1798556858.html">RBC-Ukraine&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="verification">
+  <h2><span class="emoji">✅</span> Vérification</h2>
+  <article class="card">
+    <h3>✅ Vérifié</h3>
+    <p>Cours crypto du matin (CoinGecko, Coinbase)&nbsp;; passage du BTC sous 48&nbsp;000&nbsp;$ (CoinDesk, plus bas Coinbase à 47&nbsp;640&nbsp;$ sur 24 h)&nbsp;; indice Fear &amp; Greed à 10 (Alternative.me)&nbsp;; suspension des contrats perpétuels sur action (CoinDesk, Reuters, Bloomberg)&nbsp;; incident Brasil Bitcoin et suspension d'accès (communiqué relayé par Zigg, Bitquery)&nbsp;; carte Metaplanet (Unchained)&nbsp;; intrusion Gemini (blog Google du 29 décembre, Decrypt)&nbsp;; livraisons NEO (1X, Forbes)&nbsp;; plan de Shanghai (Global Times, citant la municipalité)&nbsp;; clôtures de Wall Street (AP)&nbsp;; taux à 10 ans 5,07&nbsp;% (Trésor américain)&nbsp;; Brent 89,37&nbsp;$ et WTI 78,93&nbsp;$ (The Nation, Dow Jones via Morningstar)&nbsp;; propos de Trump sur Cuba (ABC News)&nbsp;; frappes sur Kiev (France 24 / AFP)&nbsp;; échange de 1&nbsp;400 prisonniers (Ukrainska Pravda, RBC-Ukraine, d'après Trump).</p>
+  </article>
+  <article class="card">
+    <h3>⚠️ À confirmer</h3>
+    <p>Montant volé chez Brasil Bitcoin&nbsp;: non communiqué par la plateforme&nbsp;; Bitquery compte 6,6&nbsp;M$, d'autres estimations diffèrent. Poids des modèles Gemini&nbsp;: Google ne dit pas s'ils ont été copiés. Baisse d'Alphabet de 1,6&nbsp;%&nbsp;: chiffre de Reuters, non recoupé ici sur une seconde cotation. Flux des ETF bitcoin du 29 décembre&nbsp;: dates contradictoires selon les agrégateurs, non retenus. Production d'Optimus à 700 unités par semaine&nbsp;: reprise sur X, sans source primaire trouvée, non retenue. Adjudication à 7 ans&nbsp;: chiffres de TokenPost, cohérents avec le résumé de séance, sans lecture directe du résultat du Trésor.</p>
+  </article>
+</section>
+
+<footer>
+  <p>Généré le mercredi 30 décembre 2026 vers 06h50 (heure de Paris). Faits repérés via X puis recoupés sur le web&nbsp;; liens vérifiés.</p>
+  <p>Les badges signalent les chiffres publiés par les entreprises elles-mêmes et les informations non confirmées officiellement.</p>
+</footer>
+</main>
+</body>
+</html>
