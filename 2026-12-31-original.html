@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Brief du Matin · Jeudi 31 décembre 2026</title>
+<!--
+  GABARIT « Brief du Matin » : un seul fichier, CSS inline, aucune dépendance, pas de JS.
+  Thème sombre par défaut, clair automatique via prefers-color-scheme.
+  Utilisation : copier ce fichier vers brief-AAAA-MM-JJ.html, remplacer chaque {{EMPLACEMENT}},
+  dupliquer les <article class="card"> (3 à 4 par section). Ne pas modifier le bloc <style>.
+  Typographie : mettre une espace insécable (&nbsp;) avant : ; % ? ! » et après «.
+-->
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b22; --surface-2:#1c222b; --border:#2a313c;
+  --text:#e8ecf1; --muted:#9aa4b2; --accent:#e0b062; --link:#8fbcff;
+  --up:#3fcf8e; --up-bg:rgba(63,207,142,.12); --down:#ff6b6b; --down-bg:rgba(255,107,107,.12);
+  --badge-co:#c9a7ff; --badge-co-bg:rgba(201,167,255,.12);
+  --badge-nc:#ffb347; --badge-nc-bg:rgba(255,179,71,.12);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f4ef; --surface:#ffffff; --surface-2:#faf8f4; --border:#e3ded4;
+    --text:#1b1f24; --muted:#5d6672; --accent:#9a6a12; --link:#1f5fbf;
+    --up:#0f8a55; --up-bg:rgba(15,138,85,.10); --down:#c62f2f; --down-bg:rgba(198,47,47,.09);
+    --badge-co:#6b3fc0; --badge-co-bg:rgba(107,63,192,.09);
+    --badge-nc:#a35a00; --badge-nc-bg:rgba(163,90,0,.10);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 22px 28px}
+header.masthead{padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--border)}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:2.3rem;line-height:1.15;margin:0;font-weight:750;letter-spacing:-.02em}
+.date{margin:8px 0 0;color:var(--muted);font-size:1rem}
+.date .sep{opacity:.5;margin:0 .45em}
+.essentiel{background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--border);
+  border-left:4px solid var(--accent);border-radius:14px;padding:18px 22px 16px;margin:0 0 34px}
+.essentiel h2{margin:0 0 8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.essentiel ul{margin:0;padding-left:1.15em}
+.essentiel li{margin:6px 0;font-weight:500}
+.essentiel li::marker{color:var(--accent)}
+section.theme{margin:0 0 38px}
+section.theme > h2{font-size:1.4rem;margin:0 0 14px;display:flex;align-items:center;gap:.5em;letter-spacing:-.01em}
+section.theme > h2 .emoji{font-size:1.25em;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.tile .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.tile .value{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.tile .chg{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:650;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.chg.up{color:var(--up);background:var(--up-bg)}
+.chg.down{color:var(--down);background:var(--down-bg)}
+.tiles-note{font-size:.78rem;color:var(--muted);margin:-8px 0 16px}
+.tiles-note a{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:1.05rem;line-height:1.35;font-weight:700}
+.card p{margin:0;color:var(--text)}
+.card .meta{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.82rem}
+.source{color:var(--muted)}
+.source a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent}
+.source a:hover{border-bottom-color:var(--link)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.company{color:var(--badge-co);background:var(--badge-co-bg)}
+.badge.unconfirmed{color:var(--badge-nc);background:var(--badge-nc-bg)}
+footer{margin-top:10px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;line-height:1.5}
+footer p{margin:4px 0}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:26px 16px 22px}
+  h1{font-size:1.85rem}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .card{padding:14px 15px}
+  .essentiel{padding:16px 16px 14px}
+}
+.tiles.six{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.tiles.six{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="masthead">
+  <p class="kicker">Crypto · IA · Macro · Géopolitique</p>
+  <h1>Brief du Matin</h1>
+  <p class="date">Jeudi 31 décembre 2026<span class="sep">·</span>Les dernières 24 heures</p>
+</header>
+
+<aside class="essentiel" aria-label="L'essentiel">
+  <h2>L'essentiel</h2>
+  <ul>
+    <li>Le bitcoin a bondi de plus de 7&nbsp;% dans la nuit, jusqu'à 51&nbsp;656&nbsp;$ sur Coinbase vers 2h30 (heure de Paris), son plus haut en près de quatre semaines, porté par des liquidations de positions vendeuses&nbsp;; il évoluait vers 51&nbsp;165&nbsp;$ jeudi vers 6h50.</li>
+    <li>Les minutes de la Fed, publiées mercredi à 20h00 (heure de Paris), montrent que presque tous les responsables jugent d'autres hausses de taux probables. Wall Street a reculé pour la troisième séance d'affilée et le Dow est repassé sous 50&nbsp;000 points.</li>
+    <li>Cuba dément toute négociation avec Washington, alors que Donald Trump affirmait que Marco Rubio menait de «&nbsp;très bonnes discussions&nbsp;» avec La Havane. Selon CNN et le New York Times, Trump envisage par ailleurs de nouvelles frappes contre l'Iran.</li>
+  </ul>
+</aside>
+
+<section class="theme" id="crypto">
+  <h2><span class="emoji">₿</span> Crypto</h2>
+  <div class="tiles">
+    <div class="tile"><div class="label">BTC</div><div class="value">≈ 51 165&nbsp;$</div><span class="chg up">+5,3&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">ETH</div><div class="value">≈ 1 646&nbsp;$</div><span class="chg up">+4,8&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">SOL</div><div class="value">≈ 61,1&nbsp;$</div><span class="chg up">+1,6&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">XRP</div><div class="value">≈ 0,765&nbsp;$</div><span class="chg up">+1,2&nbsp;% (24 h)</span></div>
+  </div>
+  <p class="tiles-note">Cours de jeudi vers 06h50 (heure de Paris). Source&nbsp;: <a href="https://www.coingecko.com/">CoinGecko&nbsp;↗</a>, recoupés avec Coinbase. Indice Fear &amp; Greed&nbsp;: 19, peur extrême, contre 10 la veille (<a href="https://api.alternative.me/fng/">Alternative.me&nbsp;↗</a>).</p>
+
+  <article class="card">
+    <h3>Le BTC repasse au-dessus de 51 000 $</h3>
+    <p>La hausse a démarré mercredi vers 22h15 (heure de Paris), juste après la clôture de Wall Street, depuis environ 48&nbsp;200&nbsp;$. Le bitcoin a touché 51&nbsp;656&nbsp;$ sur Coinbase jeudi vers 2h30, puis évoluait vers 51&nbsp;165&nbsp;$ vers 6h50, soit environ 5&nbsp;% de plus qu'il y a 24 heures. Selon CoinGlass, cité par Cointelegraph, les positions vendeuses ont représenté 82,4&nbsp;% des 424,8&nbsp;M$ de liquidations sur le bitcoin en 24 heures, ce qui a amplifié le mouvement. Bitcoin Magazine juge que la cause du premier élan n'était pas claire.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated">Cointelegraph&nbsp;↗</a>, <a href="https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000">Bitcoin Magazine&nbsp;↗</a>, Coinbase</span></div>
+  </article>
+
+  <article class="card">
+    <h3>Les développeurs se rapprochent d'un accord sur la mise à niveau post-quantique</h3>
+    <p>Mercredi vers 21h40 (heure de Paris), les auteurs de Waystone, une proposition de mise à niveau de la cryptographie de Bitcoin, ont accepté que le nouveau type d'adresse puisse utiliser seul secp256k1, le système de signature actuel. Cela rapproche Waystone de la proposition rivale Hashstone. CoinDesk parle d'un «&nbsp;consensus approximatif&nbsp;» en vue&nbsp;; Waystone reste une proposition, sans date d'activation.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal">CoinDesk&nbsp;↗</a>, <a href="https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade">Bitcoin Magazine&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Coinbase chiffre à 87,5 M$ sa perte de Noël</h3>
+    <p>Dans un rapport d'incident publié mardi, Coinbase estime à 87,5&nbsp;M$ les fonds de la société détournés le 25 décembre via une faille dans le traitement des dépôts Solana. Son directeur de la sécurité, Jeff Lunglhofer, affirme qu'aucun fonds de client n'a été touché. Le titre a perdu 3,2&nbsp;% mercredi, à 93,30&nbsp;$.</p>
+    <div class="meta"><span class="badge company">Chiffres de l'entreprise</span><span class="source">Source&nbsp;: <a href="https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss">Bitcoin Magazine&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="ia">
+  <h2><span class="emoji">🤖</span> IA et robotique</h2>
+
+  <article class="card">
+    <h3>Les agences américaines nomment les chiffrements menacés par l'IA</h3>
+    <p>Mercredi, la NSA, la CISA, le NIST, le Bureau du directeur du renseignement national et le directeur national de la cybersécurité ont listé les algorithmes à migrer en priorité vers la cryptographie post-quantique, après des découvertes mathématiques faites par des laboratoires d'IA américains. Le DSA, certains groupes Diffie-Hellman obsolètes et la cryptographie à couplages doivent être traités immédiatement&nbsp;; les courbes elliptiques autres que P-384 et P-521, comme P-256 et Ed25519, doivent l'être rapidement. C'est la première fois que les autorités désignent précisément les méthodes concernées.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography">CISA&nbsp;↗</a>, <a href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/">Nextgov&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Xiaomi&nbsp;: deux humanoïdes plient 3 294 caisses en 20 heures</h3>
+    <p>Xiaomi a présenté mercredi Xiaomi-Robotics-2, un nouveau modèle d'IA pour robots. Selon la société, deux robots pilotés par ce modèle ont plié 3&nbsp;294 caisses en 20 heures de travail autonome dans son usine de voitures électriques. Xiaomi ne précise ni la date de l'essai, ni le nombre d'échecs, ni si un humain est intervenu&nbsp;; sur 48 tâches ouvertes, le modèle réussit 54,2&nbsp;% des essais selon ses propres tests.</p>
+    <div class="meta"><span class="badge company">Chiffres de l'entreprise</span><span class="source">Sources&nbsp;: <a href="https://eletric-vehicles.com/xiaomi/xiaomi-says-its-humanoid-robots-fold-3294-boxes-in-20-hour-run-at-ev-plant/">EV (eletric-vehicles.com)&nbsp;↗</a>, <a href="https://www.humanoidsdaily.com/news/xiaomi-robotics-2-humanoids-20-hour-box-folding">Humanoids Daily&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Broadcom prêterait jusqu'à 15,7 Md$ à Oracle pour les puces d'OpenAI</h3>
+    <p>Selon The Information, cité par CNBC et Reuters, Broadcom a accepté de prêter jusqu'à 15,7&nbsp;Md$ à Oracle pour acheter les puces d'inférence Jalapeño d'OpenAI, qu'Oracle pourrait ensuite louer à OpenAI. Oracle et Broadcom ont publié des conditions concordantes dans leurs documents réglementaires, sans nommer l'autre partie ni les puces&nbsp;; Oracle n'avait rien tiré sur ce prêt au 30 novembre. Le montage illustre le poids du financement fournisseur dans la course au compute.</p>
+    <div class="meta"><span class="badge unconfirmed">Non confirmé</span><span class="source">Source&nbsp;: <a href="https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html">CNBC, d'après The Information&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Les valeurs liées à l'IA reculent encore</h3>
+    <p>Mercredi, l'indice des semi-conducteurs iShares a perdu 1,5&nbsp;%, Nvidia 2,5&nbsp;%, Micron et Arm 2&nbsp;%, selon Investopedia. CoreWeave et Nebius, fournisseurs de cloud IA, ont cédé près de 5&nbsp;% et 3&nbsp;%. The Verge décrit le même jour un resserrement du financement des «&nbsp;neoclouds&nbsp;», ces loueurs de puissance de calcul&nbsp;: Nscale a suspendu plus tôt ce mois-ci la construction de son centre de données pour Anthropic en Virginie-Occidentale, faute de financement.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12302026-12430367">Investopedia&nbsp;↗</a>, <a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing">The Verge&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="macro">
+  <h2><span class="emoji">📈</span> Macro</h2>
+  <div class="tiles six">
+    <div class="tile"><div class="label">Dow Jones</div><div class="value">49 962,51</div><span class="chg down">−1,0&nbsp;%</span></div>
+    <div class="tile"><div class="label">S&amp;P 500</div><div class="value">7 331,44</div><span class="chg down">−0,8&nbsp;%</span></div>
+    <div class="tile"><div class="label">Nasdaq</div><div class="value">24 729,82</div><span class="chg down">−0,8&nbsp;%</span></div>
+    <div class="tile"><div class="label">Brent</div><div class="value">87,03&nbsp;$</div><span class="chg down">−2,6&nbsp;%</span></div>
+    <div class="tile"><div class="label">WTI</div><div class="value">76,36&nbsp;$</div><span class="chg down">−3,3&nbsp;%</span></div>
+    <div class="tile"><div class="label">10 ans US</div><div class="value">5,06&nbsp;%</div><span class="chg down">−1 pb</span></div>
+  </div>
+  <p class="tiles-note">Clôtures de mercredi 30 décembre. Indices&nbsp;: <a href="https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-wednesday-12-30-2026/">Associated Press&nbsp;↗</a>. Pétrole&nbsp;: règlements, <a href="https://www.nationthailand.com/news/world/40075254">The Nation&nbsp;↗</a>, recoupés avec le WSJ. Taux&nbsp;: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026">Trésor américain&nbsp;↗</a> (5,07&nbsp;% la veille).</p>
+
+  <article class="card">
+    <h3>Minutes de la Fed&nbsp;: d'autres hausses jugées probables</h3>
+    <p>Publiées mercredi à 20h00 (heure de Paris), les minutes de la réunion des 8 et 9 décembre indiquent que presque tous les participants jugeaient que de nouvelles hausses du taux directeur seraient probablement appropriées. La plupart estimaient que les progrès vers l'objectif d'inflation de 2&nbsp;% «&nbsp;avaient calé&nbsp;», et deux participants voyaient un intérêt à une hausse d'un demi-point en décembre. Tous avaient voté la hausse d'un quart de point, à 4-4,25&nbsp;%.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm">Réserve fédérale&nbsp;↗</a>, <a href="https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12302026-12430367">Investopedia&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Wall Street baisse pour la troisième séance, le Dow sous 50 000</h3>
+    <p>Mercredi, le Dow a perdu 493,43 points (−1&nbsp;%) à 49&nbsp;962,51, le S&amp;P 500 0,8&nbsp;% à 7&nbsp;331,44 et le Nasdaq 0,8&nbsp;% à 24&nbsp;729,82, dans des volumes légers. Le S&amp;P 500 se dirige vers un quatrième mois de baisse d'affilée, tout en restant en hausse de 7,1&nbsp;% sur l'année. Jeudi vers 3h10 (heure de Paris), le Hang Seng cédait 0,5&nbsp;% et le Shanghai Composite 0,1&nbsp;%, Tokyo et Séoul étant fermés (AFP).</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-wednesday-12-30-2026/">AP&nbsp;↗</a>, <a href="https://www.afp.com/en/asian-stocks-track-wall-st-lower-rollercoaster-year-comes-end">AFP&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Le pétrole chute de 3 % sur des stocks américains en hausse</h3>
+    <p>Mercredi, le Brent a cédé 2,6&nbsp;% à 87,03&nbsp;$ et le WTI 3,3&nbsp;% à 76,36&nbsp;$. L'EIA a annoncé une hausse inattendue de 5 millions de barils des stocks commerciaux de brut, alors que les analystes attendaient une baisse de 2,1 millions. Les deux références restent en route vers leur plus forte hausse annuelle depuis 2021. Jeudi matin, Reuters rapportait un rebond du pétrole après des informations selon lesquelles Washington envisagerait de nouvelles frappes contre l'Iran.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.nationthailand.com/news/world/40075254">The Nation&nbsp;↗</a>, <a href="https://www.wsj.com/finance/commodities-futures/oil-declines-as-supply-recovery-offsets-diplomacy-stall-2b6c9c42">WSJ&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="geopolitique">
+  <h2><span class="emoji">🌍</span> Géopolitique</h2>
+
+  <article class="card">
+    <h3>Cuba&nbsp;: «&nbsp;pas de négociation&nbsp;» avec Washington</h3>
+    <p>Le vice-ministre cubain des Affaires étrangères, Carlos Fernández de Cossío, a déclaré qu'il n'y avait «&nbsp;en ce moment&nbsp;» ni négociation ni dialogue structuré entre Cuba et les États-Unis, tout en reconnaissant que des communications ont toujours existé. Donald Trump avait affirmé mardi que Marco Rubio menait de «&nbsp;très bonnes discussions&nbsp;» avec La Havane. L'ambassade américaine à Cuba a publié mercredi sa troisième alerte de sécurité depuis les frappes du 28 décembre, alors que des milliers d'Américains restent bloqués sur l'île (CNN).</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.cnn.com/2026/12/30/politics/live-news/us-cuba-strikes-fallout">CNN&nbsp;↗</a>, <a href="https://www.radiohc.cu/en/deputy-foreign-minister-fernandez-de-cossio-no-negotiation-or-structured-dialogue-between-cuba-and-the-u-s/">Radio Habana Cuba&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Trump envisagerait de nouvelles frappes contre l'Iran</h3>
+    <p>Donald Trump a réuni mercredi à Mar-a-Lago les principaux responsables de la sécurité nationale, dont le secrétaire à la Défense Pete Hegseth, pour discuter de la suite en Iran, selon deux responsables cités par CNN. Trois autres responsables disent qu'il envisage sérieusement une nouvelle attaque, notamment sur «&nbsp;Pickaxe Mountain&nbsp;», un site nucléaire souterrain présumé. Le New York Times rapporte la même chose&nbsp;; aucune décision n'a été annoncée.</p>
+    <div class="meta"><span class="badge unconfirmed">Non confirmé</span><span class="source">Sources&nbsp;: <a href="https://www.cnn.com/2026/12/30/politics/iran-strikes-meeting-trump">CNN&nbsp;↗</a>, <a href="https://www.bostonglobe.com/2026/12/30/world/trump-weighs-new-strikes-iran/">Boston Globe, d'après le NYT&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Trêve de 48 heures en Ukraine et échange de prisonniers</h3>
+    <p>La deuxième trêve de 48 heures des fêtes a débuté mercredi à 22h01 (heure de Paris) et doit durer jusqu'à vendredi soir. Mercredi, chaque camp a libéré 350 prisonniers de guerre en Biélorussie, première journée d'un échange de deux jours portant sur 700 personnes de chaque côté. Quelques heures plus tôt, des frappes russes avaient tué au moins une personne et privé d'électricité plus de 420&nbsp;000 foyers, selon Zelensky&nbsp;; les autorités russes font état de 18 morts à Lgov, dans la région de Koursk, après une attaque de drones ukrainiens.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground">Al Jazeera (AP, Reuters)&nbsp;↗</a>, <a href="https://meduza.io/en/news/2026/12/30/russia-and-ukraine-swap-350-prisoners-each-at-the-belarusian-border-continuing-the-war-s-largest-exchange">Meduza&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Poutine et Trump évoquent l'Ukraine et Cuba</h3>
+    <p>Mercredi, Vladimir Poutine et Donald Trump se sont entretenus 40 minutes par téléphone, à l'initiative de Moscou selon le Kremlin. L'aide du Kremlin Iouri Ouchakov dit que Poutine veut un «&nbsp;règlement de paix global&nbsp;» plutôt qu'un cessez-le-feu court, et qu'un nouveau cycle de pourparlers pourrait se tenir à Abou Dhabi dès janvier. Poutine a aussi transmis à Trump le point de vue du président cubain sur les moyens d'éviter une escalade. Après l'appel, Trump a écrit avoir le «&nbsp;sentiment fort&nbsp;» que Poutine voudrait la paix.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.themoscowtimes.com/2026/12/30/trump-and-putin-discuss-ukraine-war-attack-on-cuba-in-latest-phone-call-a812644">The Moscow Times&nbsp;↗</a>, <a href="https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground">Al Jazeera&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="verification">
+  <h2><span class="emoji">✅</span> Vérification</h2>
+  <article class="card">
+    <h3>✅ Vérifié</h3>
+    <p>Cours crypto du matin (CoinGecko, Coinbase)&nbsp;; plus haut du BTC à 51&nbsp;656,60&nbsp;$ sur Coinbase, cohérent avec les 51&nbsp;629&nbsp;$ de CoinMarketCap cités par Cointelegraph&nbsp;; liquidations bitcoin (CoinGlass via Cointelegraph)&nbsp;; indice Fear &amp; Greed à 19 (Alternative.me)&nbsp;; compromis Waystone (CoinDesk, Bitcoin Magazine)&nbsp;; liste des algorithmes cryptographiques (communiqué CISA, Nextgov)&nbsp;; minutes de la Fed (texte de la Réserve fédérale, Investopedia)&nbsp;; clôtures de Wall Street (AP, Bitcoin Magazine)&nbsp;; taux à 10 ans 5,06&nbsp;% (Trésor américain)&nbsp;; Brent 87,03&nbsp;$ et WTI 76,36&nbsp;$ (The Nation, WSJ)&nbsp;; démenti cubain sur les négociations (CNN, Radio Habana Cuba)&nbsp;; réunion sur l'Iran (CNN, Boston Globe d'après le NYT)&nbsp;; trêve et échange de 350 prisonniers par camp (Al Jazeera/AP/Reuters, Meduza)&nbsp;; appel Poutine-Trump (The Moscow Times, Al Jazeera).</p>
+  </article>
+  <article class="card">
+    <h3>⚠️ À confirmer</h3>
+    <p>Perte de 87,5&nbsp;M$ de Coinbase&nbsp;: chiffre de la société, au-dessus des estimations on-chain de 80 à 86&nbsp;M$&nbsp;; le rapport daterait de mardi soir, donc peut-être antérieur à la fenêtre de 24 heures. Xiaomi&nbsp;: 3&nbsp;294 caisses en 20 heures, chiffres de l'entreprise uniquement. Prêt de Broadcom à Oracle&nbsp;: information de The Information, non confirmée par les entreprises. Nouvelles frappes contre l'Iran&nbsp;: intentions rapportées par des responsables anonymes, aucune décision annoncée. Cause du premier élan du bitcoin&nbsp;: non établie. Rebond du pétrole jeudi matin&nbsp;: ampleur variable selon les sources (environ +2,5&nbsp;% selon l'AFP vers 3h10, près de +4&nbsp;% selon Reuters), chiffre non retenu. Flux des ETF bitcoin&nbsp;: chiffres contradictoires selon les agrégateurs, non retenus.</p>
+  </article>
+</section>
+
+<footer>
+  <p>Généré le jeudi 31 décembre 2026 vers 07h00 (heure de Paris). Faits repérés via X puis recoupés sur le web&nbsp;; liens vérifiés.</p>
+  <p>Les badges signalent les chiffres publiés par les entreprises elles-mêmes et les informations non confirmées officiellement.</p>
+</footer>
+</main>
+</body>
+</html>
