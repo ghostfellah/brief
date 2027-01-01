@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Brief du Matin · Vendredi 1er janvier 2027</title>
+<!--
+  GABARIT « Brief du Matin » : un seul fichier, CSS inline, aucune dépendance, pas de JS.
+  Thème sombre par défaut, clair automatique via prefers-color-scheme.
+  Utilisation : copier ce fichier vers brief-AAAA-MM-JJ.html, remplacer chaque {{EMPLACEMENT}},
+  dupliquer les <article class="card"> (3 à 4 par section). Ne pas modifier le bloc <style>.
+  Typographie : mettre une espace insécable (&nbsp;) avant : ; % ? ! » et après «.
+-->
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b22; --surface-2:#1c222b; --border:#2a313c;
+  --text:#e8ecf1; --muted:#9aa4b2; --accent:#e0b062; --link:#8fbcff;
+  --up:#3fcf8e; --up-bg:rgba(63,207,142,.12); --down:#ff6b6b; --down-bg:rgba(255,107,107,.12);
+  --badge-co:#c9a7ff; --badge-co-bg:rgba(201,167,255,.12);
+  --badge-nc:#ffb347; --badge-nc-bg:rgba(255,179,71,.12);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f4ef; --surface:#ffffff; --surface-2:#faf8f4; --border:#e3ded4;
+    --text:#1b1f24; --muted:#5d6672; --accent:#9a6a12; --link:#1f5fbf;
+    --up:#0f8a55; --up-bg:rgba(15,138,85,.10); --down:#c62f2f; --down-bg:rgba(198,47,47,.09);
+    --badge-co:#6b3fc0; --badge-co-bg:rgba(107,63,192,.09);
+    --badge-nc:#a35a00; --badge-nc-bg:rgba(163,90,0,.10);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 22px 28px}
+header.masthead{padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--border)}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:2.3rem;line-height:1.15;margin:0;font-weight:750;letter-spacing:-.02em}
+.date{margin:8px 0 0;color:var(--muted);font-size:1rem}
+.date .sep{opacity:.5;margin:0 .45em}
+.essentiel{background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--border);
+  border-left:4px solid var(--accent);border-radius:14px;padding:18px 22px 16px;margin:0 0 34px}
+.essentiel h2{margin:0 0 8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.essentiel ul{margin:0;padding-left:1.15em}
+.essentiel li{margin:6px 0;font-weight:500}
+.essentiel li::marker{color:var(--accent)}
+section.theme{margin:0 0 38px}
+section.theme > h2{font-size:1.4rem;margin:0 0 14px;display:flex;align-items:center;gap:.5em;letter-spacing:-.01em}
+section.theme > h2 .emoji{font-size:1.25em;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.tile .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.tile .value{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.tile .chg{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:650;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.chg.up{color:var(--up);background:var(--up-bg)}
+.chg.down{color:var(--down);background:var(--down-bg)}
+.tiles-note{font-size:.78rem;color:var(--muted);margin:-8px 0 16px}
+.tiles-note a{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:1.05rem;line-height:1.35;font-weight:700}
+.card p{margin:0;color:var(--text)}
+.card .meta{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.82rem}
+.source{color:var(--muted)}
+.source a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent}
+.source a:hover{border-bottom-color:var(--link)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.company{color:var(--badge-co);background:var(--badge-co-bg)}
+.badge.unconfirmed{color:var(--badge-nc);background:var(--badge-nc-bg)}
+footer{margin-top:10px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;line-height:1.5}
+footer p{margin:4px 0}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:26px 16px 22px}
+  h1{font-size:1.85rem}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .card{padding:14px 15px}
+  .essentiel{padding:16px 16px 14px}
+}
+.tiles.six{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.tiles.six{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="masthead">
+  <p class="kicker">Crypto · IA · Macro · Géopolitique</p>
+  <h1>Brief du Matin</h1>
+  <p class="date">Vendredi 1<sup>er</sup> janvier 2027<span class="sep">·</span>Les dernières 24 heures</p>
+</header>
+
+<aside class="essentiel" aria-label="L'essentiel">
+  <h2>L'essentiel</h2>
+  <ul>
+    <li>Le bitcoin a effacé le rebond de la veille&nbsp;: il est repassé sous 50&nbsp;000&nbsp;$ jeudi entre 16h et 17h (heure de Paris), a touché 48&nbsp;800&nbsp;$ vers 17h sur Coinbase, et évoluait vers 49&nbsp;105&nbsp;$ vendredi vers 6h40. Il a clôturé 2026 à 49&nbsp;316&nbsp;$, environ 43,6&nbsp;% sous la clôture de 2025.</li>
+    <li>Wall Street a terminé 2026 sur une quatrième séance de baisse. Le S&amp;P 500 a cédé 0,9&nbsp;% à 7&nbsp;265,61, tout en gagnant 6,1&nbsp;% sur l'année, sa plus faible hausse annuelle depuis 2022. Le Brent a bondi de 7,1&nbsp;% à 90,33&nbsp;$ et le taux américain à 10 ans est monté à 5,21&nbsp;%.</li>
+    <li>Dans la nuit de jeudi à vendredi, des explosions ont été rapportées dans le sud de l'Iran, notamment vers Bandar Abbas et l'île de Qeshm. Le CENTCOM a démenti toute frappe américaine, et les autorités iraniennes ont dit que l'aéroport de Bandar Abbas n'avait pas été touché. Quelques heures plus tôt, Donald Trump avait dit qu'il n'y avait «&nbsp;rien d'imminent&nbsp;».</li>
+  </ul>
+</aside>
+
+<section class="theme" id="crypto">
+  <h2><span class="emoji">₿</span> Crypto</h2>
+  <div class="tiles">
+    <div class="tile"><div class="label">BTC</div><div class="value">≈ 49 105&nbsp;$</div><span class="chg down">−4,4&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">ETH</div><div class="value">≈ 1 592&nbsp;$</div><span class="chg down">−3,6&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">SOL</div><div class="value">≈ 59,9&nbsp;$</div><span class="chg down">−2,3&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">XRP</div><div class="value">≈ 0,740&nbsp;$</div><span class="chg down">−3,6&nbsp;% (24 h)</span></div>
+  </div>
+  <p class="tiles-note">Cours de vendredi vers 06h40 (heure de Paris). Source&nbsp;: Coinbase (prix et variation sur 24&nbsp;heures), recoupés avec CoinGecko vers 06h40&nbsp;: BTC 49&nbsp;106&nbsp;$ (−4,1&nbsp;%), ETH 1&nbsp;592&nbsp;$ (−3,4&nbsp;%), SOL 59,8&nbsp;$ (−2,2&nbsp;%), XRP 0,740&nbsp;$ (−3,6&nbsp;%). Indice Fear &amp; Greed&nbsp;: 19, peur extrême, inchangé (<a href="https://api.alternative.me/fng/">Alternative.me&nbsp;↗</a>).</p>
+
+  <article class="card">
+    <h3>Le bitcoin repasse sous 50 000 $</h3>
+    <p>Après le bond au-dessus de 51&nbsp;000&nbsp;$ dans la nuit de mercredi, le bitcoin a rendu ses gains jeudi. Sur Coinbase, il est passé sous 50&nbsp;000&nbsp;$ dans l'heure de 16h (heure de Paris), puis a touché 48&nbsp;800&nbsp;$ vers 17h. Il évoluait vers 49&nbsp;105&nbsp;$ vendredi vers 6h40, soit environ 4&nbsp;% de moins qu'il y a 24 heures. CryptoSlate relevait déjà, jeudi vers 16h15 (heure de Paris), un repli d'environ 1&nbsp;% en une heure sur Bitstamp, jusqu'à 50&nbsp;399&nbsp;$. La cause précise du retournement n'est pas établie.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: Coinbase, <a href="https://cryptoslate.com/bitcoin-erases-74-of-its-new-years-eve-rally-with-50000-barely-holding/">CryptoSlate&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>2026 se clôt sur une deuxième année de baisse</h3>
+    <p>Sur Coinbase, le bitcoin a clôturé la journée UTC du 31 décembre à 49&nbsp;315,76&nbsp;$, contre 87&nbsp;497,94&nbsp;$ un an plus tôt, soit environ −43,6&nbsp;%. Bitcoin Insider arrive à environ −44&nbsp;% par rapport à l'ouverture de janvier. Ce serait la deuxième année civile de baisse d'affilée, après −6,3&nbsp;% en 2025. Le sommet de 2026, 97&nbsp;964&nbsp;$ le 14 janvier selon Bitcoin Insider, reste loin&nbsp;; le plus haut du 31 décembre sur Coinbase n'était que de 51&nbsp;656,60&nbsp;$.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: Coinbase (bougies journalières UTC), <a href="https://www.bitcoininsider.org/article/bitcoin-ends-2026-near-49000-down-44-percent-january-high-97964-december-low-40788-first-annual-etf-outflow-record-hacks-new-years-eve-review">Bitcoin Insider&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Les ETF bitcoin vers leur première année de sorties nettes</h3>
+    <p>Au 30 décembre, les ETF bitcoin spot américains cumulaient 7,33&nbsp;milliards de dollars de sorties nettes depuis le début de 2026, selon SoSoValue cité par CoinMarketCap, malgré 53,1&nbsp;millions de dollars d'entrées ce jour-là. Les fonds avaient enregistré des entrées nettes en 2024 et en 2025. Le chiffre de la séance du 31 décembre n'était pas encore intégré dans ces totaux.</p>
+    <div class="meta"><span class="badge unconfirmed">À confirmer</span><span class="source">Sources&nbsp;: <a href="https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026">CoinMarketCap&nbsp;↗</a>, <a href="https://www.bitcoininsider.org/article/bitcoin-ends-2026-near-49000-down-44-percent-january-high-97964-december-low-40788-first-annual-etf-outflow-record-hacks-new-years-eve-review">Bitcoin Insider&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="ia">
+  <h2><span class="emoji">🤖</span> IA et robotique</h2>
+
+  <article class="card">
+    <h3>Tesla montre Optimus Gen 3, sans téléopération selon l'entreprise</h3>
+    <p>Jeudi, Tesla a publié une vidéo d'environ 2 minutes 40 présentant Optimus Gen 3. L'entreprise affirme que tout ce qui y est montré est autonome, sans téléopération, avec les seules caméras et le calcul embarqué. On y voit notamment deux robots jouer au football en extérieur, puis en porter un canapé. Tesla n'a donné ni prix, ni date de lancement, ni chiffre de production. L'autonomie revendiquée n'a pas été vérifiée de façon indépendante.</p>
+    <div class="meta"><span class="badge company">Chiffre entreprise</span><span class="source">Sources&nbsp;: <a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/">Teslarati&nbsp;↗</a>, <a href="https://www.allteslas.net/tesla-shows-optimus-gen-3-in-action-everything-in-the-new-video-is-autonomous-with-no-teleoperation-running-only-on-its-cameras-and-onboard-ai/">AllTeslas&nbsp;↗</a>, <a href="https://x.com/Tesla/status/2138675713834365309">Tesla sur X&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Clone Robotics dit que son Torso 4 est prêt</h3>
+    <p>Jeudi vers 16h50 (heure de Paris), le fondateur de Clone Robotics a présenté Torso 4 comme une refonte des muscles, valves, articulations et capteurs, et comme le premier androïde à muscles de la société qui soit contrôlable, simulable et fabricable. Il s'agit d'une plateforme de manipulation à deux bras. Annonce de l'entreprise, sans démonstration indépendante.</p>
+    <div class="meta"><span class="badge company">Annonce entreprise</span><span class="source">Source&nbsp;: <a href="https://x.com/dhanushisrad/status/2138664217494319238">Dhanush Radhakrishnan sur X&nbsp;↗</a>, <a href="https://x.com/clonerobotics/status/2138663907380367735">Clone Robotics sur X&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Nvidia investirait environ 6,8 Md$ dans des substrats Samsung</h3>
+    <p>Le Korea Economic Daily a rapporté jeudi, citant des sources du secteur, que Nvidia prévoyait d'investir environ 9&nbsp;000 milliards de wons, soit environ 6,8&nbsp;milliards de dollars, pour accroître la production de substrats FC-BGA de Samsung Electro-Mechanics destinés aux puces d'IA. Environ 7&nbsp;000 milliards de wons iraient au site de Sejong et 2&nbsp;000 milliards à Busan. Un accord serait attendu en janvier 2027. Aucune des deux entreprises n'a confirmé.</p>
+    <div class="meta"><span class="badge unconfirmed">Non confirmé</span><span class="source">Sources&nbsp;: <a href="https://news.metal.com/newscontent/VIZOJEO4OELH3KC53YLHWOJIP77NJ4ULIQ7BZTI-korea-economic-daily-nvidia-plans-to-invest-about-9-trillion-won-in-samsung-electro-mechanics-ai-chip-substrates">SMM, d'après le Korea Economic Daily&nbsp;↗</a>, <a href="https://majorholders.com/nvidia/daily/nvidia-daily-2026-12-31.html">Major Holders&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Suleyman&nbsp;: des agents capables de gagner leur propre argent</h3>
+    <p>Le Los Angeles Times a repris jeudi les prévisions 2027 de Mustafa Suleyman, patron de Microsoft AI, publiées mardi sur X. Il estime que l'IA est en passe de dépasser tout humain d'ici fin 2027, et que des agents capables de faire tourner des entreprises et de gagner l'argent de leur propre calcul seraient beaucoup plus difficiles à arrêter. Ce sont des prévisions, pas des faits constatés&nbsp;; le texte d'origine date du 29 décembre.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.latimes.com/business/story/2026-12-31/mustafa-suleyman-of-microsoft-ai-said-ai-has-to-be-kept-from-earning-in-his-predictions-for-2027">Los Angeles Times&nbsp;↗</a>, <a href="https://www.businessinsider.com/microsoft-ai-chief-mustafa-suleyman-ai-predictions-2027-2026-12">Business Insider&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="macro">
+  <h2><span class="emoji">📈</span> Macro</h2>
+  <div class="tiles six">
+    <div class="tile"><div class="label">Dow Jones</div><div class="value">49 520,78</div><span class="chg down">−0,9&nbsp;%</span></div>
+    <div class="tile"><div class="label">S&amp;P 500</div><div class="value">7 265,61</div><span class="chg down">−0,9&nbsp;%</span></div>
+    <div class="tile"><div class="label">Nasdaq</div><div class="value">24 493,17</div><span class="chg down">−1,0&nbsp;%</span></div>
+    <div class="tile"><div class="label">Brent</div><div class="value">90,33&nbsp;$</div><span class="chg up">+7,1&nbsp;%</span></div>
+    <div class="tile"><div class="label">WTI</div><div class="value">80,87&nbsp;$</div><span class="chg up">+5,9&nbsp;%</span></div>
+    <div class="tile"><div class="label">10 ans US</div><div class="value">5,21&nbsp;%</div><span class="chg up">+15 pb</span></div>
+  </div>
+  <p class="tiles-note">Clôtures de jeudi 31 décembre, dernier jour de cotation de 2026. Indices&nbsp;: <a href="https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-thursday-12-31-2026/">Associated Press&nbsp;↗</a>. Pétrole&nbsp;: règlements, Brent mars et WTI février (<a href="https://7fx.net/news/brent-crude-90-33-year-end-settlement-2026/">7FX&nbsp;↗</a>, recoupé avec les synthèses de séance). Taux&nbsp;: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026">Trésor américain&nbsp;↗</a> (5,06&nbsp;% la veille). Marchés fermés vendredi 1<sup>er</sup> janvier.</p>
+
+  <article class="card">
+    <h3>Wall Street finit 2026 sur une quatrième baisse</h3>
+    <p>Jeudi, le Dow a perdu 441,73 points (−0,9&nbsp;%) à 49&nbsp;520,78, le S&amp;P 500 0,9&nbsp;% à 7&nbsp;265,61 et le Nasdaq 1&nbsp;% à 24&nbsp;493,17, dans des volumes légers avant le jour férié. Sur l'année, le S&amp;P 500 gagne 6,1&nbsp;%, sa plus faible hausse annuelle depuis 2022, le Nasdaq 5,4&nbsp;% et le Dow 3&nbsp;%. Sur la semaine, le S&amp;P 500 a cédé 2,2&nbsp;%.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-thursday-12-31-2026/">AP&nbsp;↗</a>, <a href="https://asymmetry.news/closing-bell-recap-december-31-2026/">Asymmetry&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Le pétrole bondit, les taux longs aussi</h3>
+    <p>Jeudi, le Brent de mars a gagné 7,1&nbsp;% à 90,33&nbsp;$ et le WTI de février 5,9&nbsp;% à 80,87&nbsp;$, après les informations selon lesquelles Washington envisagerait de nouvelles frappes contre l'Iran. Le taux à 10 ans américain est passé de 5,06&nbsp;% à 5,21&nbsp;%, et le 2 ans de 4,83&nbsp;% à 4,98&nbsp;%, selon le Trésor. La hausse du pétrole ravive la crainte d'inflation, au lendemain de minutes de la Fed déjà favorables à d'autres hausses de taux.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://7fx.net/news/brent-crude-90-33-year-end-settlement-2026/">7FX&nbsp;↗</a>, <a href="https://asymmetry.news/closing-bell-recap-december-31-2026/">Asymmetry&nbsp;↗</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026&amp;page&amp;_format=csv">Trésor américain&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Le droit de 15 % sur le cuivre raffiné entre en vigueur</h3>
+    <p>Le droit de douane de 15&nbsp;% sur les importations américaines de cuivre raffiné, décidé le 30 décembre, s'applique à partir de ce vendredi 1<sup>er</sup> janvier. Il doit passer à 30&nbsp;% le 1<sup>er</sup> janvier 2028. Jeudi, Freeport-McMoRan a gagné 12,5&nbsp;% à 56,30&nbsp;$, selon la synthèse de séance d'Asymmetry.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/">Maison-Blanche&nbsp;↗</a>, <a href="https://asymmetry.news/closing-bell-recap-december-31-2026/">Asymmetry&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Inscriptions au chômage à 188 000</h3>
+    <p>Jeudi, le département du Travail a annoncé 188&nbsp;000 nouvelles inscriptions au chômage pour la semaine achevée le 26 décembre, en hausse de 6&nbsp;000 après révision de la semaine précédente à 182&nbsp;000. Le consensus cité par Bloomberg était de 190&nbsp;000. Les inscriptions continues ont légèrement baissé, à 1,637 million.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://news.bloomberglaw.com/daily-labor-report/us-weekly-jobless-claims-rise-6k-to-188k-est-190k">Bloomberg Law&nbsp;↗</a>, <a href="https://www.stl.news/us-jobless-claims-december-31-2026/">STL.News&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="geopolitique">
+  <h2><span class="emoji">🌍</span> Géopolitique</h2>
+
+  <article class="card">
+    <h3>Explosions rapportées dans le sud de l'Iran, frappes américaines démenties</h3>
+    <p>Dans la nuit de jeudi à vendredi, des médias iraniens et des sources d'opposition ont fait état d'explosions près de l'aéroport de Bandar Abbas, sur l'île de Qeshm et à Bushehr. Des responsables du CENTCOM ont dit au Jerusalem Post&nbsp;: «&nbsp;This is fake news. There are no American strikes in Iran tonight.&nbsp;» Le gouvernorat du Hormozgan a affirmé que l'aéroport de Bandar Abbas n'avait pas été touché. L'origine des explosions n'est pas établie.</p>
+    <div class="meta"><span class="badge unconfirmed">Non confirmé</span><span class="source">Sources&nbsp;: <a href="https://www.jpost.com/middle-east/iran-news/article-920017">Jerusalem Post&nbsp;↗</a>, <a href="https://www.arabtimesonline.com/news/iran-denies-reports-of-strikes-on-bandar-abbas-airport-southern-areas/">Arab Times&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Trump&nbsp;: « rien d'imminent » contre l'Iran</h3>
+    <p>Jeudi, Donald Trump a d'abord dit à Axios qu'aucune décision n'était prise sur une reprise de frappes majeures. En soirée, à Mar-a-Lago, il a déclaré aux journalistes&nbsp;: «&nbsp;Nothing imminent, but Iran is misbehaving.&nbsp;» Le ministre iranien des Affaires étrangères, Abbas Araghchi, a répondu que son pays était prêt pour la guerre. Le porte-parole du ministère iranien a aussi évoqué une réunion avec des pays de la région.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.axios.com/2026/12/31/trump-iran-war-major-combat-decision">Axios&nbsp;↗</a>, <a href="https://www.detroitnews.com/story/news/nation/2026/12/31/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/93445032007/">Reuters via Detroit News&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Trêve de Nouvel An en Ukraine, malgré des violations</h3>
+    <p>La trêve de 48 heures doit durer jusqu'à vendredi 23h01, heure de Kiev, soit 22h01 à Paris. L'état-major ukrainien a fait état de 3&nbsp;940 violations russes et de trois morts depuis le début de la trêve&nbsp;; Moscou a accusé Kiev de 420 violations. Ces bilans ne sont pas vérifiés de façon indépendante. Jeudi, chaque camp a encore libéré 350 prisonniers, achevant un échange de 700 personnes de chaque côté sur deux jours.</p>
+    <div class="meta"><span class="source">Source&nbsp;: <a href="https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html">RFE/RL&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>La coalition accuse les Houthis de mines en mer Rouge</h3>
+    <p>Jeudi, la coalition dirigée par l'Arabie saoudite a dit avoir découvert et retiré 26 mines navales attribuées aux Houthis, placées sur des routes maritimes internationales dans le sud de la mer Rouge. Les forces du gouvernement yéménite ont dit avoir trouvé quatre mines échouées près du port de Midi. Les Houthis n'avaient pas répondu dans les comptes rendus consultés. Avec le détroit d'Ormuz bloqué, la mer Rouge reste une voie d'exportation majeure.</p>
+    <div class="meta"><span class="badge unconfirmed">Accusation non confirmée</span><span class="source">Sources&nbsp;: <a href="https://www.thenationalnews.com/news/mena/2026/12/31/saudi-led-coalition-says-houthis-have-positioned-naval-mines-in-red-sea/">The National&nbsp;↗</a>, <a href="https://globaloilshock.com/en/news/brent-crude-price-trump-iran-strikes-red-sea-mines-31-december-2026/">Global Oil Shock&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="verification">
+  <h2><span class="emoji">✅</span> Vérification</h2>
+  <article class="card">
+    <h3>✅ Vérifié</h3>
+    <p>Cours crypto du matin (Coinbase, recoupés avec CoinGecko)&nbsp;; passage du BTC sous 50&nbsp;000&nbsp;$ et plus bas à 48&nbsp;800&nbsp;$ (bougies horaires Coinbase, CryptoSlate)&nbsp;; clôture annuelle du BTC à 49&nbsp;315,76&nbsp;$ et −43,6&nbsp;% sur l'année (Coinbase, cohérent avec le «&nbsp;environ 44&nbsp;%&nbsp;» de Bitcoin Insider)&nbsp;; indice Fear &amp; Greed à 19 (Alternative.me)&nbsp;; clôtures de Wall Street et bilan annuel (AP, Asymmetry)&nbsp;; taux à 10 ans 5,21&nbsp;% et 2 ans 4,98&nbsp;% (Trésor américain)&nbsp;; Brent 90,33&nbsp;$ et WTI 80,87&nbsp;$ (7FX, Asymmetry)&nbsp;; droit de 15&nbsp;% sur le cuivre raffiné au 1<sup>er</sup> janvier (Maison-Blanche)&nbsp;; inscriptions au chômage à 188&nbsp;000 (Bloomberg Law, STL.News)&nbsp;; propos de Trump «&nbsp;nothing imminent&nbsp;» (Reuters via Detroit News) et «&nbsp;no decisions yet&nbsp;» (Axios)&nbsp;; démenti du CENTCOM et de l'Iran sur des frappes à Bandar Abbas (Jerusalem Post, Arab Times)&nbsp;; mines en mer Rouge (The National, Global Oil Shock)&nbsp;; vidéo Optimus Gen 3 (Teslarati, AllTeslas, post de Tesla).</p>
+  </article>
+  <article class="card">
+    <h3>⚠️ À confirmer</h3>
+    <p>Explosions dans le sud de l'Iran&nbsp;: faits rapportés, origine non établie, frappes démenties par le CENTCOM et par les autorités iraniennes. Investissement de Nvidia chez Samsung Electro-Mechanics&nbsp;: information du Korea Economic Daily, non confirmée par les entreprises. Autonomie d'Optimus Gen 3 et Torso 4&nbsp;: affirmations des entreprises. Sorties des ETF bitcoin&nbsp;: 7,33&nbsp;Md$ au 30 décembre selon SoSoValue, la séance du 31 décembre n'étant pas incluse&nbsp;; Bitcoin Insider cite 7,34&nbsp;Md$. Cause du repli du bitcoin jeudi&nbsp;: non établie. Violations de la trêve en Ukraine&nbsp;: bilans de chaque camp, non vérifiés indépendamment. Mines attribuées aux Houthis&nbsp;: accusation de la coalition. Prévisions de Suleyman&nbsp;: propos du 29 décembre, repris jeudi. Freeport +12,5&nbsp;%&nbsp;: chiffre d'Asymmetry, le cours de clôture n'a pas été recoupé sur une seconde source de marché.</p>
+  </article>
+</section>
+
+<footer>
+  <p>Généré le vendredi 1<sup>er</sup> janvier 2027 vers 07h00 (heure de Paris). Faits repérés via X puis recoupés sur le web&nbsp;; liens vérifiés.</p>
+  <p>Les badges signalent les chiffres publiés par les entreprises elles-mêmes et les informations non confirmées officiellement.</p>
+</footer>
+</main>
+</body>
+</html>
