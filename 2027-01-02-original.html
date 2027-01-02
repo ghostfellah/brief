@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Brief du Matin · Samedi 2 janvier 2027</title>
+<!--
+  GABARIT « Brief du Matin » : un seul fichier, CSS inline, aucune dépendance, pas de JS.
+  Thème sombre par défaut, clair automatique via prefers-color-scheme.
+  Utilisation : copier ce fichier vers brief-AAAA-MM-JJ.html, remplacer chaque {{EMPLACEMENT}},
+  dupliquer les <article class="card"> (3 à 4 par section). Ne pas modifier le bloc <style>.
+  Typographie : mettre une espace insécable (&nbsp;) avant : ; % ? ! » et après «.
+-->
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b22; --surface-2:#1c222b; --border:#2a313c;
+  --text:#e8ecf1; --muted:#9aa4b2; --accent:#e0b062; --link:#8fbcff;
+  --up:#3fcf8e; --up-bg:rgba(63,207,142,.12); --down:#ff6b6b; --down-bg:rgba(255,107,107,.12);
+  --badge-co:#c9a7ff; --badge-co-bg:rgba(201,167,255,.12);
+  --badge-nc:#ffb347; --badge-nc-bg:rgba(255,179,71,.12);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f6f4ef; --surface:#ffffff; --surface-2:#faf8f4; --border:#e3ded4;
+    --text:#1b1f24; --muted:#5d6672; --accent:#9a6a12; --link:#1f5fbf;
+    --up:#0f8a55; --up-bg:rgba(15,138,85,.10); --down:#c62f2f; --down-bg:rgba(198,47,47,.09);
+    --badge-co:#6b3fc0; --badge-co-bg:rgba(107,63,192,.09);
+    --badge-nc:#a35a00; --badge-nc-bg:rgba(163,90,0,.10);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:40px 22px 28px}
+header.masthead{padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--border)}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-size:2.3rem;line-height:1.15;margin:0;font-weight:750;letter-spacing:-.02em}
+.date{margin:8px 0 0;color:var(--muted);font-size:1rem}
+.date .sep{opacity:.5;margin:0 .45em}
+.essentiel{background:linear-gradient(135deg,var(--surface-2),var(--surface));border:1px solid var(--border);
+  border-left:4px solid var(--accent);border-radius:14px;padding:18px 22px 16px;margin:0 0 34px}
+.essentiel h2{margin:0 0 8px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.essentiel ul{margin:0;padding-left:1.15em}
+.essentiel li{margin:6px 0;font-weight:500}
+.essentiel li::marker{color:var(--accent)}
+section.theme{margin:0 0 38px}
+section.theme > h2{font-size:1.4rem;margin:0 0 14px;display:flex;align-items:center;gap:.5em;letter-spacing:-.01em}
+section.theme > h2 .emoji{font-size:1.25em;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.tile .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.tile .value{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.tile .chg{display:inline-block;margin-top:4px;font-size:.8rem;font-weight:650;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.chg.up{color:var(--up);background:var(--up-bg)}
+.chg.down{color:var(--down);background:var(--down-bg)}
+.tiles-note{font-size:.78rem;color:var(--muted);margin:-8px 0 16px}
+.tiles-note a{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:1.05rem;line-height:1.35;font-weight:700}
+.card p{margin:0;color:var(--text)}
+.card .meta{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.82rem}
+.source{color:var(--muted)}
+.source a{color:var(--link);text-decoration:none;border-bottom:1px solid transparent}
+.source a:hover{border-bottom-color:var(--link)}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.company{color:var(--badge-co);background:var(--badge-co-bg)}
+.badge.unconfirmed{color:var(--badge-nc);background:var(--badge-nc-bg)}
+footer{margin-top:10px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;line-height:1.5}
+footer p{margin:4px 0}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:26px 16px 22px}
+  h1{font-size:1.85rem}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .card{padding:14px 15px}
+  .essentiel{padding:16px 16px 14px}
+}
+.tiles.six{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.tiles.six{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="masthead">
+  <p class="kicker">Crypto · IA · Macro · Géopolitique</p>
+  <h1>Brief du Matin</h1>
+  <p class="date">Samedi 2 janvier 2027<span class="sep">·</span>Les dernières 24 heures</p>
+</header>
+
+<aside class="essentiel" aria-label="L'essentiel">
+  <h2>L'essentiel</h2>
+  <ul>
+    <li>Dans la nuit de vendredi à samedi, les États-Unis et Israël ont frappé l'Iran, notamment Téhéran, Machhad et plusieurs autres villes. Donald Trump a revendiqué «&nbsp;a missile, aerial, and drone attack&nbsp;». L'Iran a riposté par des missiles vers Israël, et l'Arabie saoudite dit avoir intercepté cinq missiles. Le CENTCOM dit avoir largué une GBU-43, la «&nbsp;Mother of All Bombs&nbsp;», sur une île iranienne utilisée par les Gardiens de la révolution.</li>
+    <li>Le bitcoin est tombé sous 47&nbsp;000&nbsp;$ dans la nuit. Sur Coinbase, il a touché 46&nbsp;346&nbsp;$ vers 1h (heure de Paris) et évoluait vers 46&nbsp;727&nbsp;$ samedi vers 6h46, environ 4,8&nbsp;% de moins qu'il y a 24 heures. La baisse avait commencé vers 22h vendredi, avant la confirmation publique des frappes.</li>
+    <li>Le WTI a bondi de près de 8&nbsp;% sur la plateforme de week-end d'IG, selon Reuters, alors que les marchés à terme officiels sont fermés jusqu'à dimanche soir. Jeudi, dernier jour de cotation de 2026, le Brent avait déjà fini à 90,33&nbsp;$ et le WTI à 80,87&nbsp;$.</li>
+  </ul>
+</aside>
+
+<section class="theme" id="crypto">
+  <h2><span class="emoji">₿</span> Crypto</h2>
+  <div class="tiles">
+    <div class="tile"><div class="label">BTC</div><div class="value">≈ 46 727&nbsp;$</div><span class="chg down">−4,8&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">ETH</div><div class="value">≈ 1 520&nbsp;$</div><span class="chg down">−4,5&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">SOL</div><div class="value">≈ 57,1&nbsp;$</div><span class="chg down">−4,4&nbsp;% (24 h)</span></div>
+    <div class="tile"><div class="label">XRP</div><div class="value">≈ 0,717&nbsp;$</div><span class="chg down">−3,1&nbsp;% (24 h)</span></div>
+  </div>
+  <p class="tiles-note">Cours de samedi vers 06h46 (heure de Paris). Source&nbsp;: Coinbase (prix spot et variation sur 24&nbsp;heures par rapport à l'ouverture glissante), recoupés avec Kraken vers 06h46&nbsp;: BTC 46&nbsp;743&nbsp;$, ETH 1&nbsp;520&nbsp;$, SOL 57,2&nbsp;$, XRP 0,716&nbsp;$. CoinLore donnait des variations proches&nbsp;: BTC −4,8&nbsp;%, ETH −4,4&nbsp;%, SOL −4,3&nbsp;%, XRP −3,2&nbsp;%. Indice Fear &amp; Greed&nbsp;: 12, peur extrême, contre 19 la veille (<a href="https://api.alternative.me/fng/">Alternative.me&nbsp;↗</a>).</p>
+
+  <article class="card">
+    <h3>Le bitcoin passe sous 47 000 $ dans la nuit</h3>
+    <p>Vendredi vers 22h (heure de Paris), le bitcoin a quitté la zone des 48&nbsp;800&nbsp;$ et il est passé sous 48&nbsp;000&nbsp;$. Il a ensuite franchi 47&nbsp;000&nbsp;$ vers 1h13 samedi, après la confirmation des frappes, et touché 46&nbsp;346&nbsp;$ sur Coinbase dans l'heure de 1h. Il évoluait vers 46&nbsp;727&nbsp;$ samedi vers 6h46. La vente a donc commencé avant l'annonce publique de Trump, vers 0h18 samedi selon le relevé de MaxBit. Le lien de cause à effet avec les frappes est probable pour la suite de la baisse, mais le premier décrochage n'est pas expliqué de façon établie.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: Coinbase (bougies horaires), <a href="https://maxbit.cc/news/bitcoin-below-47000-us-israel-strikes-iran">MaxBit&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>La peur extrême s'accentue, les ETF sont fermés</h3>
+    <p>L'indice Fear &amp; Greed est tombé à 12 samedi, contre 19 vendredi, toujours en zone de peur extrême. Les ETF bitcoin spot américains étaient fermés pour le jour de l'An, donc sans flux de séance vendredi. MaxBit cite CoinGlass pour 337&nbsp;millions de dollars de liquidations en quatre heures, dont 94&nbsp;% de positions longues&nbsp;: ce chiffre n'a pas été recoupé sur CoinGlass directement.</p>
+    <div class="meta"><span class="badge unconfirmed">Liquidations à confirmer</span><span class="source">Sources&nbsp;: <a href="https://api.alternative.me/fng/">Alternative.me&nbsp;↗</a>, <a href="https://maxbit.cc/news/bitcoin-below-47000-us-israel-strikes-iran">MaxBit&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Vendredi, le bitcoin avait déjà clôturé en baisse</h3>
+    <p>Sur Coinbase, le bitcoin a clôturé la journée UTC du 1<sup>er</sup> janvier à 47&nbsp;320&nbsp;$, contre 49&nbsp;316&nbsp;$ la veille, soit environ −4,0&nbsp;%. L'ether a clôturé à 1&nbsp;548&nbsp;$, environ −3,1&nbsp;%. Le Rio Times, avec ses propres données, donnait 47&nbsp;346&nbsp;$ et −4,01&nbsp;% pour le bitcoin, et −3,06&nbsp;% pour l'ether. Wall Street était fermée ce jour-là.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: Coinbase (bougies journalières UTC), <a href="https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-january-1-2027/">Rio Times&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="ia">
+  <h2><span class="emoji">🤖</span> IA et robotique</h2>
+
+  <article class="card">
+    <h3>Anthropic reconnaît avoir transmis des titres de conversations Claude à Sift</h3>
+    <p>Vendredi, Anthropic a indiqué avoir envoyé par erreur à Sift, un prestataire de détection de fraude, les titres de conversations, de projets et d'artefacts Claude, du site et de l'application de bureau, de juin 2024 à décembre 2026. Dans certains cas, la localisation de téléphones a aussi pu être transmise. Les conversations complètes ne l'ont pas été, selon l'entreprise. Anthropic dit vérifier ce qu'elle partage avec tous ses fournisseurs.</p>
+    <div class="meta"><span class="badge company">Déclaration de l'entreprise</span><span class="source">Sources&nbsp;: <a href="https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy">The Next Web&nbsp;↗</a>, <a href="https://maccus.fr/en/anthropic-sift-chat-titles-location/">MACCUS&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Les startups américaines lèvent un record de 618,5 Md$ en 2026, dont 80 % pour l'IA</h3>
+    <p>Selon des estimations préliminaires de PitchBook publiées vendredi, les startups américaines ont levé 618,5&nbsp;milliards de dollars en 2026, presque le double des 321,8&nbsp;milliards de 2025. Environ 80&nbsp;% sont allés à l'IA. Au quatrième trimestre, les levées ont reculé de 4,2&nbsp;% à 96,9&nbsp;milliards, et la part de l'IA est tombée à 63&nbsp;%. Le rapport complet est attendu la semaine prochaine.</p>
+    <div class="meta"><span class="badge unconfirmed">Estimations préliminaires</span><span class="source">Sources&nbsp;: <a href="https://thenextweb.com/news/us-startups-record-618-5-billion-2026-ai-80-percent-pitchbook">The Next Web&nbsp;↗</a>, <a href="https://aiweekly.co/alerts/pitchbook-us-startups-raised-6185b-in-2026-80-to-ai">AI Weekly&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Pour 55 % des économistes interrogés par le FT, l'IA ne changera guère l'emploi en 2027</h3>
+    <p>Dans l'enquête annuelle du Financial Times publiée vendredi, 55&nbsp;% des 193 économistes interrogés anticipent peu ou pas de changement net de l'emploi dans les grandes économies sous l'effet de l'IA en 2027. 36&nbsp;% prévoient des pertes nettes modérées, et 3&nbsp;% des pertes nettes importantes. Ils jugent en revanche les jeunes diplômés et les premiers emplois de bureau plus exposés. Les trois quarts de ceux qui couvrent le Royaume-Uni, les États-Unis et l'Asie voient dans une correction brutale de l'investissement lié à l'IA le principal risque pour l'économie mondiale cette année.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.tovima.com/financial-times/big-economies-set-to-withstand-ai-jobs-disruption-in-2027-ft-poll-finds/">To Vima, reprise du Financial Times&nbsp;↗</a>, <a href="https://www.euronews.com/2027/01/01/from-job-losses-to-humanoid-robots-seven-things-experts-predict-for-ai-in-2027">Euronews&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Plaud reconnaît qu'un intrus a accédé à des enregistrements de clients</h3>
+    <p>Plaud, fabricant d'enregistreurs vocaux dopés à l'IA, indique avoir détecté le 15 décembre un accès non autorisé à une partie de son stockage cloud, et avoir établi le 31 décembre que des enregistrements, transcriptions et résumés d'un sous-ensemble de clients avaient été consultés. L'entreprise dit n'avoir, à ce stade, aucune preuve d'usage abusif. L'avis a été largement repris vendredi et samedi.</p>
+    <div class="meta"><span class="badge company">Annonce entreprise</span><span class="source">Sources&nbsp;: <a href="https://security.plaud.ai/notice">Plaud&nbsp;↗</a>, <a href="https://aienews.org/digest/2027-01-02/">AIENEWS&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="macro">
+  <h2><span class="emoji">📈</span> Macro</h2>
+  <div class="tiles six">
+    <div class="tile"><div class="label">Dow Jones</div><div class="value">49 520,78</div><span class="chg down">−0,9&nbsp;%</span></div>
+    <div class="tile"><div class="label">S&amp;P 500</div><div class="value">7 265,61</div><span class="chg down">−0,9&nbsp;%</span></div>
+    <div class="tile"><div class="label">Nasdaq</div><div class="value">24 493,17</div><span class="chg down">−1,0&nbsp;%</span></div>
+    <div class="tile"><div class="label">Brent</div><div class="value">90,33&nbsp;$</div><span class="chg up">+7,1&nbsp;%</span></div>
+    <div class="tile"><div class="label">WTI</div><div class="value">80,87&nbsp;$</div><span class="chg up">+5,9&nbsp;%</span></div>
+    <div class="tile"><div class="label">10 ans US</div><div class="value">5,21&nbsp;%</div><span class="chg up">+15 pb</span></div>
+  </div>
+  <p class="tiles-note">Dernières clôtures officielles&nbsp;: jeudi 31 décembre. Wall Street et les contrats à terme étaient fermés vendredi 1<sup>er</sup> janvier, et le restent samedi. Indices&nbsp;: Associated Press, déjà recoupés vendredi. Pétrole&nbsp;: règlements de jeudi, Brent mars et WTI février. Taux&nbsp;: Trésor américain. Le WTI de week-end sur IG n'est pas une clôture officielle.</p>
+
+  <article class="card">
+    <h3>Le WTI prend près de 8 % sur le marché de week-end</h3>
+    <p>Samedi, Reuters a rapporté que les contrats WTI avaient bondi de près de 8&nbsp;% sur la plateforme de week-end de la société de courtage IG, après les frappes américaines et israéliennes contre l'Iran. Ce n'est pas le cours de règlement des marchés à terme, fermés jusqu'à la réouverture de dimanche soir. Les analystes cités lient l'ampleur de la hausse à venir à la riposte iranienne et à un éventuel choc sur les infrastructures énergétiques ou le détroit d'Ormuz.</p>
+    <div class="meta"><span class="badge unconfirmed">Cotation de week-end</span><span class="source">Sources&nbsp;: <a href="https://www.moneycontrol.com/news/business/us-crude-jumps-nearly-8-in-weekend-trading-after-us-israel-strikes-on-iran-14115240.html">Reuters via Moneycontrol&nbsp;↗</a>, <a href="https://www.freepressjournal.in/business/crude-oil-prices-surge-nearly-8-in-weekend-trading-after-us-israel-airstrikes-on-iran">Free Press Journal, d'après Reuters&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>L'Union européenne cesse d'importer du GNL russe</h3>
+    <p>Vendredi 1<sup>er</sup> janvier, l'interdiction européenne d'importer du gaz naturel liquéfié russe est entrée en vigueur. Le gaz russe peut encore arriver par gazoduc jusqu'à la fin de 2027. Le GNL russe représentait environ 12&nbsp;% des importations de l'UE en 2026, deuxième source après les États-Unis, selon Le Monde avec l'AFP.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.lemonde.fr/en/international/article/2027/01/01/eu-ban-on-russian-gas-imports-comes-into-effect_6816856_4.html">Le Monde avec AFP&nbsp;↗</a>, <a href="https://www.theguardian.com/world/2027/jan/02/ukraine-war-briefing-kyiv-and-moscow-accuse-each-other-of-multiple-ceasefire-violations-as-new-years-truce-ends">The Guardian&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Seize États américains relèvent leur salaire minimum</h3>
+    <p>Au 1<sup>er</sup> janvier, 16 États américains ont relevé leur salaire minimum, ce qui concerne environ 6,6&nbsp;millions de travailleurs selon l'Economic Policy Institute, cité par Al Jazeera. La plus forte hausse est au Michigan, de 1,27&nbsp;dollar, à 15&nbsp;dollars de l'heure.</p>
+    <div class="meta"><span class="source">Source&nbsp;: <a href="https://www.aljazeera.com/economy/2027/1/1/new-year-new-wages-healthcare-cuts-and-tariffs-in-the-us">Al Jazeera&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="geopolitique">
+  <h2><span class="emoji">🌍</span> Géopolitique</h2>
+
+  <article class="card">
+    <h3>Les États-Unis et Israël frappent l'Iran, Téhéran riposte</h3>
+    <p>Dans la nuit de vendredi à samedi, heure de Paris, des explosions ont été rapportées à Téhéran, Machhad, Ispahan, Karaj et d'autres villes. Israël a annoncé une opération conjointe, baptisée «&nbsp;Operation True Alliance&nbsp;» selon Al Jazeera, visant notamment des commandants, des sites de lancement et des défenses aériennes. Trump a écrit que les États-Unis avaient mené «&nbsp;a missile, aerial, and drone attack&nbsp;», en réaction à ce qu'il présente comme la conduite de l'Iran. L'Iran a ensuite tiré des missiles vers Israël&nbsp;; des sirènes ont retenti vers 1h, heure d'Israël, soit minuit à Paris. L'Arabie saoudite a dit avoir intercepté cinq missiles iraniens. Le CENTCOM a dit avoir utilisé une GBU-43 contre une île iranienne liée aux Gardiens de la révolution.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran">NPR&nbsp;↗</a>, <a href="https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities">Al Jazeera&nbsp;↗</a>, <a href="https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110">ABC News&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Trump&nbsp;: l'attaque « n'est pas finie »</h3>
+    <p>Trump a dit à Fox News que l'opération allait «&nbsp;durer longtemps, quoi qu'il en coûte&nbsp;». Au New York Times, il a dit que les États-Unis avaient frappé ce qu'ils pensaient être une réunion impliquant le guide suprême et le chef des Gardiens de la révolution, avec une chance de «&nbsp;50-50, peut-être 70-30&nbsp;» que les deux aient été tués, et qu'on le saurait sous 24 à 48 heures. Il a ajouté ne pas chercher de nouvelles négociations. La mort du guide suprême n'est pas confirmée. La télévision d'État iranienne a annoncé la mort de Saeed Jalili, conseiller du guide et ancien négociateur nucléaire, et de sa famille&nbsp;: information non confirmée indépendamment. Une conférence de presse de Trump à Mar-a-Lago était annoncée pour 9h, heure de Floride, soit 15h à Paris.</p>
+    <div class="meta"><span class="badge unconfirmed">Sort du guide non confirmée</span><span class="source">Source&nbsp;: <a href="https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110">ABC News, direct&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>Les démocrates promettent une loi pour freiner la guerre</h3>
+    <p>Hakeem Jeffries, qui doit devenir président de la Chambre, a dit que les démocrates feraient avancer dès la semaine prochaine une législation contraignante pour mettre fin à la guerre en Iran. Chuck Schumer a dit que la nouvelle majorité démocrate au Sénat utiliserait «&nbsp;every constitutional tool&nbsp;». Les démocrates prennent le contrôle des deux chambres dimanche 3 janvier. Une résolution déjà votée en juin n'avait pas arrêté les opérations, la Maison-Blanche contestant son caractère contraignant sans signature présidentielle.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran">NPR&nbsp;↗</a>, <a href="https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110">ABC News&nbsp;↗</a></span></div>
+  </article>
+
+  <article class="card">
+    <h3>La trêve du Nouvel An expire, sans frappe à longue portée selon l'EUCOM</h3>
+    <p>La trêve de 48 heures a expiré vendredi à 21h GMT, soit 22h à Paris. Kiev et Moscou se sont accusés de violations par drones et tirs d'artillerie&nbsp;; ces bilans ne sont pas vérifiés indépendamment. Le commandement américain en Europe a reconnu de l'activité sur la ligne de contact, mais a dit qu'il n'y avait pas eu de frappes majeures à longue portée depuis le début de la trêve. Une autre trêve est prévue autour du Noël orthodoxe, les 6 et 7 janvier.</p>
+    <div class="meta"><span class="source">Sources&nbsp;: <a href="https://www.theguardian.com/world/2027/jan/02/ukraine-war-briefing-kyiv-and-moscow-accuse-each-other-of-multiple-ceasefire-violations-as-new-years-truce-ends">The Guardian&nbsp;↗</a>, <a href="https://theprint.in/world/russia-ukraine-mark-the-new-year-after-trading-accusations-of-breaking-their-truce/3141576/">Reuters via ThePrint&nbsp;↗</a></span></div>
+  </article>
+</section>
+
+<section class="theme" id="verification">
+  <h2><span class="emoji">✅</span> Vérification</h2>
+  <article class="card">
+    <h3>✅ Vérifié</h3>
+    <p>Cours crypto de samedi vers 6h46 (Coinbase, recoupés avec Kraken)&nbsp;; variations sur 24 heures (Coinbase, proches de CoinLore)&nbsp;; plus bas du bitcoin à 46&nbsp;346,14&nbsp;$ sur Coinbase&nbsp;; indice Fear &amp; Greed à 12 (Alternative.me)&nbsp;; frappes américaines et israéliennes revendiquées, riposte iranienne vers Israël, interception de cinq missiles annoncée par l'Arabie saoudite (NPR, Al Jazeera, ABC)&nbsp;; usage d'une GBU-43 annoncé par le CENTCOM (Al Jazeera, ABC)&nbsp;; propos de Trump sur la durée de l'opération et sur une réunion visant le guide suprême, rapportés par ABC d'après Fox News et le New York Times&nbsp;; clôtures de jeudi de Wall Street, du pétrole et du taux à 10 ans, inchangées depuis le brief de vendredi&nbsp;; hausse de près de 8&nbsp;% du WTI sur IG (Reuters, repris par Moneycontrol et Free Press Journal)&nbsp;; interdiction du GNL russe (Le Monde avec AFP, The Guardian)&nbsp;; fin de la trêve ukrainienne vendredi à 22h, heure de Paris (The Guardian)&nbsp;; partage de données Claude avec Sift (The Next Web, MACCUS)&nbsp;; 618,5&nbsp;milliards de dollars levés, dont 80&nbsp;% pour l'IA (The Next Web et AI Weekly, d'après PitchBook)&nbsp;; enquête du FT&nbsp;: 55&nbsp;%, 36&nbsp;% et 3&nbsp;% (To Vima, Euronews).</p>
+  </article>
+  <article class="card">
+    <h3>⚠️ À confirmer</h3>
+    <p>Sort du guide suprême Mojtaba Khamenei&nbsp;: Trump évoque une probabilité, sans confirmation. Mort de Saeed Jalili&nbsp;: annonce de la télévision d'État iranienne. Bilan des victimes&nbsp;: la télévision d'État a fait état de quatre morts à Bandar Abbas, non recoupé ici. Frappe sur Fordow&nbsp;: déclarée par l'Organisation iranienne de l'énergie atomique, dégâts non établis. Liquidations de 337&nbsp;millions de dollars&nbsp;: CoinGlass cité par MaxBit seulement. Cause du premier décrochage du bitcoin vers 22h vendredi&nbsp;: non établie. Hausse du WTI de week-end&nbsp;: cotation IG, pas un règlement officiel. Chiffres PitchBook&nbsp;: estimations préliminaires. Salaires minimums&nbsp;: 16 États et 6,6&nbsp;millions de travailleurs, source Al Jazeera citant l'EPI, non recoupée sur une seconde source. Violations de la trêve en Ukraine&nbsp;: accusations de chaque camp. Transmission de données par Anthropic et incident Plaud&nbsp;: déclarations des entreprises.</p>
+  </article>
+</section>
+
+<footer>
+  <p>Généré le samedi 2 janvier 2027 vers 06h50 (heure de Paris). Faits repérés via X puis recoupés sur le web&nbsp;; liens vérifiés.</p>
+  <p>Les badges signalent les chiffres publiés par les entreprises elles-mêmes et les informations non confirmées officiellement.</p>
+</footer>
+</main>
+</body>
+</html>
